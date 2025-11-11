@@ -1,0 +1,77 @@
+/* Modern glass aesthetic, responsive, no frameworks */
+:root{
+  --bg:#0f1724;
+  --glass: rgba(255,255,255,0.04);
+  --accent: linear-gradient(90deg,#7c3aed,#06b6d4);
+  --glass-strong: rgba(255,255,255,0.06);
+  --text:#e6eef8;
+  --muted:#9fb3c8;
+  --card-radius:16px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background: radial-gradient(ellipse at 10% 10%, rgba(124,58,237,0.08), transparent 10%),
+              radial-gradient(ellipse at 90% 80%, rgba(6,182,212,0.05), transparent 10%),
+              var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+/* particles canvas sits below content */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* Header */
+.nav{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 34px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05));
+  backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand h1{margin:0;font-size:18px;letter-spacing:1px}
+.brand .tag{margin:0;font-size:12px;color:var(--muted)}
+.nav nav a{color:var(--text);text-decoration:none;margin-left:18px;font-size:14px}
+.nav .btn{padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:white;text-decoration:none}
+
+/* Hero */
+main{position:relative;z-index:10;padding:40px 6vw 80px}
+#hero{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center;padding:40px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.glass{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:22px;border-radius:16px}
+.hero-content h2{margin:0 0 10px;font-size:28px;line-height:1.15}
+.hero-content p{color:var(--muted);margin:0 0 12px}
+.hero-card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 18px rgba(2,6,23,0.6);transform-style:preserve-3d;transition:transform 0.25s ease}
+
+.hero-card:hover{transform:translateY(-8px) rotateX(6deg) rotateY(-4deg)}
+
+/* Sections */
+.section{margin-top:40px}
+.section h2{font-size:20px;margin-bottom:6px}
+.lead{color:var(--muted);max-width:60ch}
+.split{display:flex;gap:20px}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+.skill{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);text-align:center}
+
+/* Projects grid */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.project-card{perspective:1200px}
+.card-inner{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);min-height:160px;transform-style:preserve-3d;transition:transform 0.35s cubic-bezier(.18,.9,.4,1), box-shadow 0.25s}
+.project-card:hover .card-inner{transform:translateY(-12px) rotateX(6deg);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+
+/* Contact */
+#contact-form{max-width:720px;margin-top:14px;display:grid;gap:12px}
+#contact-form label{display:block}
+#contact-form input,#contact-form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white}
+
+/* Footer */
+footer{padding:24px;text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+
+/* Responsive */
+@media (max-width:880px){
+  #hero{grid-template-columns:1fr; padding:20px}
+  .nav{padding:12px}
+  .brand h1{font-size:16px}
+  .nav nav a{margin-left:10px;font-size:13px}
+}
